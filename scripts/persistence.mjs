@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {spawnSync} from 'node:child_process';
+import {writeFileSync} from 'node:fs';
+const base='http://127.0.0.1:5187/api/v1';
+const json=async(path,options={})=>{const r=await fetch(base+path,options);if(!r.ok)throw Error(path+': '+r.status);return r.json()};
+const created=await json('/agent/sessions',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({accepted:true,consent_version:'demo-privacy-1.0',consent_at:new Date().toISOString(),source_channel:'persistence_test'})});
+const headers={'Content-Type':'application/json','X-Session-Token':created.session_token};
+const path='/agent/sessions/'+created.session_id;
+await json(path+'/messages',{method:'POST',headers,body:JSON.stringify({text:'2000-06',client_message_id:'persist-first'})});
+const before=await json(path,{headers});
+const result=spawnSync('docker',['compose','restart','web','db'],{encoding:'utf8',windowsHide:true});if(result.status!==0)throw Error(result.stderr);
+let healthy=false;for(let i=0;i<60;i++){try{await json('/health');healthy=true;break}catch{await new Promise(r=>setTimeout(r,500))}}assert(healthy);
+const after=await json(path,{headers});assert.equal(after.progress.done,1);assert.equal(before.candidate.id,after.candidate.id);assert.equal(after.candidate.birth_ym,'2000-06');
+const deleted=await json('/sessions/'+created.session_id,{method:'DELETE',headers});assert(deleted.deleted);
+const report={at:new Date().toISOString(),test:'restart web + PostgreSQL containers',status:'passed',same_candidate:true,progress_before:1,progress_after:1,storage:(await json('/health')).storage,test_session_deleted:true};writeFileSync('evidence/persistence.json',JSON.stringify(report,null,2));console.log(JSON.stringify(report,null,2));

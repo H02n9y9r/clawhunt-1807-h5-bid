@@ -1,0 +1,39 @@
+{
+  "status": "passed",
+  "scope": "E05 only",
+  "prefilled": "job_type",
+  "steps": [
+    {
+      "answered_field": "birth_ym",
+      "done": 2,
+      "next_field": "area_text"
+    },
+    {
+      "answered_field": "area_text",
+      "done": 3,
+      "next_field": "has_ebike"
+    },
+    {
+      "answered_field": "has_ebike",
+      "done": 4,
+      "next_field": "start_text"
+    },
+    {
+      "answered_field": "start_text",
+      "done": 5,
+      "next_field": "experience_text"
+    },
+    {
+      "answered_field": "experience_text",
+      "done": 6,
+      "next_field": "health_cert"
+    },
+    {
+      "answered_field": "health_cert",
+      "done": 7,
+      "next_field": null
+    }
+  ],
+  "complete": true,
+  "synthetic_only": true
+}

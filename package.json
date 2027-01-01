@@ -1,0 +1,17 @@
+{
+  "name": "trial06-rider-h5",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "build": "node scripts/build.mjs",
+    "preview": "node scripts/serve.mjs",
+    "test": "node scripts/verify.mjs",
+    "test:e2e": "node tests/e2e.mjs",
+    "licenses": "node scripts/licenses.mjs"
+  },
+  "dependencies": {"react": "18.3.1", "react-dom": "18.3.1", "antd-mobile": "5.42.3"},
+  "devDependencies": {"esbuild": "0.24.2", "playwright": "1.58.2"}
+}

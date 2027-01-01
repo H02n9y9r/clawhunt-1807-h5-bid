@@ -1,0 +1,6 @@
+{
+  "command": "node scripts/licenses.mjs --strict",
+  "native_exit_code": 2,
+  "strict_gate_passed": false,
+  "known_exception": "typing_extensions 4.12.2 PSF-2.0"
+}

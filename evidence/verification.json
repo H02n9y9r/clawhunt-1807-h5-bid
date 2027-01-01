@@ -1,0 +1,93 @@
+{
+  "at": "2026-12-31T17:58:51.433Z",
+  "scope": "this delivery only",
+  "results": [
+    {
+      "label": "compose-config",
+      "command": [
+        "docker",
+        "compose",
+        "config",
+        "--quiet"
+      ],
+      "exit_code": 0,
+      "duration_ms": 269,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "label": "compose-up",
+      "command": [
+        "docker",
+        "compose",
+        "up",
+        "--build",
+        "-d",
+        "--wait",
+        "--wait-timeout",
+        "120"
+      ],
+      "exit_code": 0,
+      "duration_ms": 10089,
+      "stdout": "[原始环境日志已从公开副本省略；命令、退出码和耗时保留]",
+      "stderr": "[原始环境日志已从公开副本省略；命令、退出码和耗时保留]",
+      "stdout_sha256_before_redaction": "e31b6fab83469e2d9e4c0f83cd9b3bf0504c724900f215adc42081a20d956254",
+      "stderr_sha256_before_redaction": "56db3d2e14fb92aa69b14593f0b1ed80f7bb0ea28f8d359f05f04ab630aba505"
+    },
+    {
+      "label": "contracts",
+      "command": [
+        "C:\\Users\\Han\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "-I",
+        "-B",
+        "-X",
+        "utf8",
+        "tests/test_api.py",
+        "http://127.0.0.1:5187"
+      ],
+      "exit_code": 0,
+      "duration_ms": 2655,
+      "stdout": "",
+      "stderr": "[原始环境日志已从公开副本省略；命令、退出码和耗时保留]",
+      "stderr_sha256_before_redaction": "3b4cf5f327bc0184db6f80f464e2a2a595a5e303ce055f8bd63a502faff8f8a9"
+    },
+    {
+      "label": "persistence",
+      "command": [
+        "node",
+        "scripts/persistence.mjs"
+      ],
+      "exit_code": 0,
+      "duration_ms": 1881,
+      "stdout": "[原始环境日志已从公开副本省略；命令、退出码和耗时保留]",
+      "stderr": "",
+      "stdout_sha256_before_redaction": "88765addfb6a3dd32045f8da951634d1d4d92cf3cd22cbb50c08252e8f17367b"
+    },
+    {
+      "label": "e2e",
+      "command": [
+        "node",
+        "tests/e2e.mjs",
+        "http://127.0.0.1:5187"
+      ],
+      "exit_code": 0,
+      "duration_ms": 19228,
+      "stdout": "[原始环境日志已从公开副本省略；命令、退出码和耗时保留]",
+      "stderr": "",
+      "stdout_sha256_before_redaction": "28326c418d6098904e9f81887203893c3c3d38267a79ea6080340367ea60178e"
+    },
+    {
+      "label": "license-inventory",
+      "command": [
+        "node",
+        "scripts/licenses.mjs"
+      ],
+      "exit_code": 0,
+      "duration_ms": 92,
+      "stdout": "[原始环境日志已从公开副本省略；命令、退出码和耗时保留]",
+      "stderr": "",
+      "stdout_sha256_before_redaction": "d86de0c3bd1cc7e087d8a693825f82d386354d530f5be87bb7d1b46407f403ec"
+    }
+  ],
+  "publication_redaction": "Only raw stdout/stderr omitted; original exit codes, commands and durations retained."
+}

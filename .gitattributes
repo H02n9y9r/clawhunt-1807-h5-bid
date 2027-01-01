@@ -1,0 +1,5 @@
+* text eol=lf
+THIRD_PARTY_NOTICES.md -text whitespace=-blank-at-eol
+licenses/*.txt -text whitespace=-blank-at-eol
+openapi.json -text whitespace=cr-at-eol
+*.png binary

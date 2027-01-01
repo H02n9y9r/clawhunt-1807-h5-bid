@@ -1,0 +1,46 @@
+{
+  "at": "2026-12-31T18:40:38.301Z",
+  "scope": "E05 self-service prefill regression only",
+  "screenshots_recreated": false,
+  "synthetic_only": true,
+  "steps": [
+    {
+      "prefilled": "job_type",
+      "done": 1,
+      "first_quick_reply": "2000-06"
+    },
+    {
+      "answer": "2000-06",
+      "done": 2,
+      "next_quick_reply": "合成青禾街道"
+    },
+    {
+      "answer": "合成青禾街道",
+      "done": 3,
+      "next_quick_reply": "有电动车"
+    },
+    {
+      "answer": "有电动车",
+      "done": 4,
+      "next_quick_reply": "一周内"
+    },
+    {
+      "answer": "一周内",
+      "done": 5,
+      "next_quick_reply": "没有经验"
+    },
+    {
+      "answer": "没有经验",
+      "done": 6,
+      "next_quick_reply": "暂无健康证"
+    },
+    {
+      "answer": "暂无健康证",
+      "done": 7,
+      "next_quick_reply": null
+    }
+  ],
+  "status": "passed",
+  "profile_fields_correct": true,
+  "test_session_deleted": true
+}
